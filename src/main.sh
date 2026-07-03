@@ -91,9 +91,9 @@ function main {
 		
 		# Gather forensics context
 		# Construct the alert payload
-		alert_msg+="Time: ${timestamp}\n"
-		alert_msg+="File: ${triggered}\n"
-		alert_msg+="Action: ${events}\n\n"
+		alert_msg+="Time:	${timestamp}\n"
+		alert_msg+="File:	${triggered}\n"
+		alert_msg+="Action:	${events}\n\n"
 		alert_msg+="Active Sessions:\n"
 		alert_msg+="$(who)\n"
 

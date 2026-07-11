@@ -1,0 +1,23 @@
+[Unit]
+Description=File Guard
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart={{ exec_path }}
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=%N
+SyslogLevelPrefix=true
+
+# Security hardening
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ReadWritePaths={{ install_path }}/log
+
+[Install]
+WantedBy=multi-user.target
